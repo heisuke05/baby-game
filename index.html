@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Meia" />
+  <meta name="theme-color" content="#4F9CF9" />
+  <title>Meia 3言語あそび — ABC・あいうえお・ㄅㄆㄇㄈ</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/assets/images/icon.png" />
+  <link rel="icon" type="image/png" href="/assets/images/icon.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Bar: Language Switcher + Rainbow Progress + Parent Gate -->
+    <header class="top-bar">
+      <button id="btn-home" class="icon-pill home-btn" type="button" aria-label="ホームにもどる" hidden>
+        <span class="emoji" aria-hidden="true">🏠</span>
+      </button>
+
+      <div class="lang-switcher" role="group" aria-label="ことばをえらぶ">
+        <button class="lang-btn" data-lang="en" type="button" aria-pressed="false">
+          <span class="lang-mascot" aria-hidden="true">🐻</span>
+          <span class="lang-label">ABC</span>
+        </button>
+        <button class="lang-btn" data-lang="ja" type="button" aria-pressed="false">
+          <span class="lang-mascot" aria-hidden="true">🐰</span>
+          <span class="lang-label">あいう</span>
+        </button>
+        <button class="lang-btn" data-lang="zh" type="button" aria-pressed="false">
+          <span class="lang-mascot" aria-hidden="true">🐼</span>
+          <span class="lang-label">ㄅㄆㄇ</span>
+        </button>
+        <button class="lang-btn is-active" data-lang="mix" type="button" aria-pressed="true">
+          <span class="lang-mascot" aria-hidden="true">🌈</span>
+          <span class="lang-label">3つ</span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <div class="egg-progress" id="egg-progress" title="3回クリアでタマゴがわれるよ">
+          <span class="egg-icon" id="egg-icon" aria-hidden="true">🥚</span>
+          <span class="egg-dots" id="egg-dots" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </span>
+        </div>
+        <button id="btn-parent-gate" class="icon-pill parent-btn" type="button" aria-label="おとなメニュー（長押し）">
+          <span aria-hidden="true">🔒</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="main-stage" class="main-stage"></main>
+  </div>
+
+  <!-- Animal Encyclopedia Detail Modal (native <dialog>) -->
+  <dialog id="animal-dialog" class="reward-dialog" aria-labelledby="animal-title">
+    <div class="reward-card">
+      <div id="animal-badges" style="display:flex;gap:8px;align-items:center;"></div>
+      <h1 id="animal-title" class="reward-title"></h1>
+      <div class="reward-image-wrap">
+        <img id="animal-img" src="" alt="" />
+      </div>
+      <div id="animal-words" class="reward-words"></div>
+      <p id="animal-fact" style="margin:4px 0 8px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.5;background:var(--bg);padding:12px 16px;border-radius:16px;"></p>
+      <form method="dialog">
+        <button type="submit" class="big-cta-btn" autofocus>とじる ✨</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Reward Celebration Modal (native <dialog>) -->
+  <dialog id="reward-dialog" class="reward-dialog" aria-labelledby="reward-title">
+    <div class="reward-card">
+      <div class="reward-sparkles" aria-hidden="true">✨🎉✨</div>
+      <h1 id="reward-title" class="reward-title">すごいね！タマゴがわれたよ！</h1>
+      <div class="reward-image-wrap">
+        <img id="reward-img" src="" alt="" />
+      </div>
+      <div id="reward-words" class="reward-words"></div>
+      <form method="dialog">
+        <button type="submit" class="big-cta-btn" autofocus>やったー！つづける 🎈</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Parent Gate & Settings Modal (native <dialog>) -->
+  <dialog id="parent-dialog" class="parent-dialog" aria-labelledby="parent-title">
+    <div class="parent-card">
+      <div class="parent-header">
+        <h1 id="parent-title">おとなメニュー / Parent Settings</h1>
+        <form method="dialog">
+          <button type="submit" class="close-btn" aria-label="とじる">✕</button>
+        </form>
+      </div>
+
+      <div class="parent-section">
+        <h2>3言語バランス・レインボー</h2>
+        <div class="rainbow-bars" id="rainbow-bars"></div>
+      </div>
+
+      <div class="parent-section">
+        <h2>あそびの設定</h2>
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-auto-3lang" checked />
+          <span>イラストをタップしたとき、3か国語を順番に再生する</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-snap-assist" checked />
+          <span>2歳半向け「やさしいなぞり補正」をオンにする</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="opt-sound-fx" checked />
+          <span>効果音（キラキラ音・ポコッ音）をオンにする</span>
+        </label>
+      </div>
+
+      <div class="parent-section">
+        <h2>iPadでオフライン保存する方法</h2>
+        <p class="offline-hint">
+          Safariの共有ボタン（<span aria-hidden="true">⬆️</span>）→「ホーム画面に追加」を押すと、アプリのように全画面で起動し、オフラインでも遊べます。
+        </p>
+        <div class="offline-status-row">
+          <span id="offline-cache-status">オフラインキャッシュ準備中...</span>
+          <button type="button" id="btn-precache" class="secondary-btn">今すぐオフライン保存</button>
+        </div>
+        <button type="button" id="install-app" class="secondary-btn" hidden>アプリをインストール</button>
+      </div>
+
+      <div class="parent-section">
+        <button type="button" id="btn-reset-progress" class="danger-btn">あつめたシールをリセット</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

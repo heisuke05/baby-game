@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Meia 3言語あそび — Trilingual Kids World",
+  "short_name": "Meia",
+  "description": "北京語(注音)・日本語(あいうえお)・英語(ABC)を視覚・音・なぞり書きで楽しく学べる2歳半からの知育アプリ",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFBF2",
+  "theme_color": "#4F9CF9",
+  "icons": [
+    {
+      "src": "/assets/images/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
