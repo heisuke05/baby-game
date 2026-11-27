@@ -651,6 +651,105 @@ button:active {
   gap: 12px;
 }
 
+.ui-lang-pills {
+  display: flex;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+  gap: 2px;
+}
+
+.ui-lang-btn {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  min-block-size: 36px;
+  min-inline-size: 36px;
+}
+
+.ui-lang-btn.is-active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.mode-card.songs {
+  border-color: #DDD6FE;
+  background: linear-gradient(180deg, #fff 0%, #F5F3FF 100%);
+}
+
+.song-stage {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.song-anim-box {
+  position: relative;
+  height: 200px;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #1E1B4B 0%, #312E81 100%);
+  color: #fff;
+}
+
+.song-anim-box.scene-bus {
+  background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 70%, #86EFAC 70%, #4ADE80 100%);
+}
+
+.song-anim-box.scene-tigers {
+  background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 70%, #86EFAC 70%, #4ADE80 100%);
+}
+
+.song-anim-box.scene-meadow {
+  background: linear-gradient(180deg, #FCE7F3 0%, #FFF1F2 70%, #BBF7D0 70%, #4ADE80 100%);
+}
+
+.song-hero-emoji {
+  font-size: 76px;
+  animation: floatNote 2.2s ease-in-out infinite;
+}
+
+.song-hero-emoji.is-playing {
+  animation: danceNote 0.7s ease-in-out infinite;
+}
+
+.floating-note {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.song-anim-box.is-playing .floating-note {
+  animation: riseNote 2.4s linear infinite;
+}
+
+@keyframes floatNote {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes danceNote {
+  0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+  50% { transform: translateY(-16px) rotate(6deg) scale(1.1); }
+}
+
+@keyframes riseNote {
+  0% { transform: translateY(60px) scale(0.7); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-90px) scale(1.2); opacity: 0; }
+}
+
 .garden-banner {
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(8px);

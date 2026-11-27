@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meia-trilingual-v6';
+const CACHE_NAME = 'meia-trilingual-v7';
 
 const CORE_ASSETS = [
   '/',
@@ -7,6 +7,8 @@ const CORE_ASSETS = [
   '/app.js',
   '/data/curriculum.js',
   '/data/encyclopedia.js',
+  '/data/i18n.js',
+  '/data/songs.js',
   '/manifest.webmanifest',
   '/assets/images/icon.png',
   '/assets/images/apple.png',
@@ -25,15 +27,28 @@ const CORE_ASSETS = [
   '/assets/images/tiger.png',
   '/assets/images/giraffe.png',
   '/assets/images/monkey.png',
+  '/assets/images/koala.png',
+  '/assets/images/owl.png',
+  '/assets/images/frog.png',
   '/assets/images/dolphin.png',
   '/assets/images/whale.png',
   '/assets/images/penguin.png',
+  '/assets/images/turtle.png',
+  '/assets/images/octopus.png',
+  '/assets/images/crab.png',
+  '/assets/images/shark.png',
   '/assets/images/train.png',
   '/assets/images/airplane.png',
   '/assets/images/bus.png',
+  '/assets/images/fire_truck.png',
+  '/assets/images/ship.png',
+  '/assets/images/bicycle.png',
   '/assets/images/strawberry.png',
   '/assets/images/milk.png',
-  '/assets/images/bread.png'
+  '/assets/images/bread.png',
+  '/assets/images/shoes.png',
+  '/assets/images/toothbrush.png',
+  '/assets/images/book.png'
 ];
 
 self.addEventListener('install', (event) => {

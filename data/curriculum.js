@@ -199,6 +199,97 @@ export const CONCEPTS = [
     en: { word: 'Star', sub: 'S · /s/', symbol: 'S', audioWord: '/assets/audio/en/star.mp3', audioSymbol: '/assets/audio/en/letter_s.mp3' },
     ja: { word: 'ほし', sub: 'ほ', symbol: 'ほ', audioWord: '/assets/audio/ja/star.mp3', audioSymbol: '/assets/audio/ja/char_ho.mp3' },
     zh: { word: '星星', sub: 'ㄒㄧㄥ ㄒㄧㄥ', symbol: 'ㄒ', audioWord: '/assets/audio/zh/star.mp3', audioSymbol: '/assets/audio/zh/char_x.mp3' }
+  },
+  {
+    id: 'koala', category: 'animal',
+    image: '/assets/images/koala.png',
+    en: { word: 'Koala', sub: 'K · /k/', symbol: 'K', audioWord: '/assets/audio/en/koala.mp3', audioSymbol: '/assets/audio/en/letter_k.mp3' },
+    ja: { word: 'こあら', sub: 'こ', symbol: 'こ', audioWord: '/assets/audio/ja/koala.mp3', audioSymbol: '/assets/audio/ja/char_ko.mp3' },
+    zh: { word: '無尾熊', sub: 'ㄨˊ ㄨㄟˇ ㄒㄩㄥˊ', symbol: 'ㄨ', audioWord: '/assets/audio/zh/koala.mp3', audioSymbol: '/assets/audio/zh/char_wu.mp3' }
+  },
+  {
+    id: 'owl', category: 'animal',
+    image: '/assets/images/owl.png',
+    en: { word: 'Owl', sub: 'O · /aʊ/', symbol: 'O', audioWord: '/assets/audio/en/owl.mp3', audioSymbol: '/assets/audio/en/letter_o.mp3' },
+    ja: { word: 'ふくろう', sub: 'ふ', symbol: 'ふ', audioWord: '/assets/audio/ja/owl.mp3', audioSymbol: '/assets/audio/ja/char_fu.mp3' },
+    zh: { word: '貓頭鷹', sub: 'ㄇㄠ ㄊㄡˊ ㄧㄥ', symbol: 'ㄇ', audioWord: '/assets/audio/zh/owl.mp3', audioSymbol: '/assets/audio/zh/char_m.mp3' }
+  },
+  {
+    id: 'frog', category: 'animal',
+    image: '/assets/images/frog.png',
+    en: { word: 'Frog', sub: 'F · /f/', symbol: 'F', audioWord: '/assets/audio/en/frog.mp3', audioSymbol: '/assets/audio/en/letter_f.mp3' },
+    ja: { word: 'かえる', sub: 'か', symbol: 'か', audioWord: '/assets/audio/ja/frog.mp3', audioSymbol: '/assets/audio/ja/char_ka.mp3' },
+    zh: { word: '青蛙', sub: 'ㄑㄧㄥ ㄨㄚ', symbol: 'ㄑ', audioWord: '/assets/audio/zh/frog.mp3', audioSymbol: '/assets/audio/zh/char_q.mp3' }
+  },
+  {
+    id: 'turtle', category: 'ocean',
+    image: '/assets/images/turtle.png',
+    en: { word: 'Turtle', sub: 'T · /t/', symbol: 'T', audioWord: '/assets/audio/en/turtle.mp3', audioSymbol: '/assets/audio/en/letter_t.mp3' },
+    ja: { word: 'うみがめ', sub: 'う', symbol: 'う', audioWord: '/assets/audio/ja/turtle.mp3', audioSymbol: '/assets/audio/ja/char_u.mp3' },
+    zh: { word: '海龜', sub: 'ㄏㄞˇ ㄍㄨㄟ', symbol: 'ㄍ', audioWord: '/assets/audio/zh/turtle.mp3', audioSymbol: '/assets/audio/zh/char_g.mp3' }
+  },
+  {
+    id: 'octopus', category: 'ocean',
+    image: '/assets/images/octopus.png',
+    en: { word: 'Octopus', sub: 'O · /ɑː/', symbol: 'O', audioWord: '/assets/audio/en/octopus.mp3', audioSymbol: '/assets/audio/en/letter_o.mp3' },
+    ja: { word: 'たこ', sub: 'た', symbol: 'た', audioWord: '/assets/audio/ja/octopus.mp3', audioSymbol: '/assets/audio/ja/char_ta.mp3' },
+    zh: { word: '章魚', sub: 'ㄓㄤ ㄩˊ', symbol: 'ㄓ', audioWord: '/assets/audio/zh/octopus.mp3', audioSymbol: '/assets/audio/zh/char_zh.mp3' }
+  },
+  {
+    id: 'crab', category: 'ocean',
+    image: '/assets/images/crab.png',
+    en: { word: 'Crab', sub: 'C · /k/', symbol: 'C', audioWord: '/assets/audio/en/crab.mp3', audioSymbol: '/assets/audio/en/letter_c.mp3' },
+    ja: { word: 'かに', sub: 'か', symbol: 'か', audioWord: '/assets/audio/ja/crab.mp3', audioSymbol: '/assets/audio/ja/char_ka.mp3' },
+    zh: { word: '螃蟹', sub: 'ㄆㄤˊ ㄒㄧㄝˋ', symbol: 'ㄆ', audioWord: '/assets/audio/zh/crab.mp3', audioSymbol: '/assets/audio/zh/char_p.mp3' }
+  },
+  {
+    id: 'shark', category: 'ocean',
+    image: '/assets/images/shark.png',
+    en: { word: 'Shark', sub: 'S · /ʃ/', symbol: 'S', audioWord: '/assets/audio/en/shark.mp3', audioSymbol: '/assets/audio/en/letter_s.mp3' },
+    ja: { word: 'さめ', sub: 'さ', symbol: 'さ', audioWord: '/assets/audio/ja/shark.mp3', audioSymbol: '/assets/audio/ja/char_sa.mp3' },
+    zh: { word: '鯊魚', sub: 'ㄕㄚ ㄩˊ', symbol: 'ㄕ', audioWord: '/assets/audio/zh/shark.mp3', audioSymbol: '/assets/audio/zh/char_sh.mp3' }
+  },
+  {
+    id: 'fire_truck', category: 'vehicle',
+    image: '/assets/images/fire_truck.png',
+    en: { word: 'Fire Truck', sub: 'F · /f/', symbol: 'F', audioWord: '/assets/audio/en/fire_truck.mp3', audioSymbol: '/assets/audio/en/letter_f.mp3' },
+    ja: { word: 'しょうぼうしゃ', sub: 'し', symbol: 'し', audioWord: '/assets/audio/ja/fire_truck.mp3', audioSymbol: '/assets/audio/ja/char_shi.mp3' },
+    zh: { word: '消防車', sub: 'ㄒㄧㄠ ㄈㄤˊ ㄔㄜ', symbol: 'ㄒ', audioWord: '/assets/audio/zh/fire_truck.mp3', audioSymbol: '/assets/audio/zh/char_x.mp3' }
+  },
+  {
+    id: 'ship', category: 'vehicle',
+    image: '/assets/images/ship.png',
+    en: { word: 'Ship', sub: 'S · /ʃ/', symbol: 'S', audioWord: '/assets/audio/en/ship.mp3', audioSymbol: '/assets/audio/en/letter_s.mp3' },
+    ja: { word: 'ふね', sub: 'ふ', symbol: 'ふ', audioWord: '/assets/audio/ja/ship.mp3', audioSymbol: '/assets/audio/ja/char_fu.mp3' },
+    zh: { word: '船', sub: 'ㄔㄨㄢˊ', symbol: 'ㄔ', audioWord: '/assets/audio/zh/ship.mp3', audioSymbol: '/assets/audio/zh/char_ch.mp3' }
+  },
+  {
+    id: 'bicycle', category: 'vehicle',
+    image: '/assets/images/bicycle.png',
+    en: { word: 'Bicycle', sub: 'B · /b/', symbol: 'B', audioWord: '/assets/audio/en/bicycle.mp3', audioSymbol: '/assets/audio/en/letter_b.mp3' },
+    ja: { word: 'じてんしゃ', sub: 'じ', symbol: 'し', audioWord: '/assets/audio/ja/bicycle.mp3', audioSymbol: '/assets/audio/ja/char_shi.mp3' },
+    zh: { word: '腳踏車', sub: 'ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ', symbol: 'ㄐ', audioWord: '/assets/audio/zh/bicycle.mp3', audioSymbol: '/assets/audio/zh/char_j.mp3' }
+  },
+  {
+    id: 'shoes', category: 'food',
+    image: '/assets/images/shoes.png',
+    en: { word: 'Shoes', sub: 'S · /ʃ/', symbol: 'S', audioWord: '/assets/audio/en/shoes.mp3', audioSymbol: '/assets/audio/en/letter_s.mp3' },
+    ja: { word: 'くつ', sub: 'く', symbol: 'く', audioWord: '/assets/audio/ja/shoes.mp3', audioSymbol: '/assets/audio/ja/char_ku.mp3' },
+    zh: { word: '鞋子', sub: 'ㄒㄧㄝˊ ㄗ˙', symbol: 'ㄒ', audioWord: '/assets/audio/zh/shoes.mp3', audioSymbol: '/assets/audio/zh/char_x.mp3' }
+  },
+  {
+    id: 'toothbrush', category: 'food',
+    image: '/assets/images/toothbrush.png',
+    en: { word: 'Toothbrush', sub: 'T · /t/', symbol: 'T', audioWord: '/assets/audio/en/toothbrush.mp3', audioSymbol: '/assets/audio/en/letter_t.mp3' },
+    ja: { word: 'はぶらし', sub: 'は', symbol: 'は', audioWord: '/assets/audio/ja/toothbrush.mp3', audioSymbol: '/assets/audio/ja/char_ha.mp3' },
+    zh: { word: '牙刷', sub: 'ㄧㄚˊ ㄕㄨㄚ', symbol: 'ㄧ', audioWord: '/assets/audio/zh/toothbrush.mp3', audioSymbol: '/assets/audio/zh/char_yi.mp3' }
+  },
+  {
+    id: 'book', category: 'food',
+    image: '/assets/images/book.png',
+    en: { word: 'Book', sub: 'B · /b/', symbol: 'B', audioWord: '/assets/audio/en/book.mp3', audioSymbol: '/assets/audio/en/letter_b.mp3' },
+    ja: { word: 'ほん', sub: 'ほ', symbol: 'ほ', audioWord: '/assets/audio/ja/book.mp3', audioSymbol: '/assets/audio/ja/char_ho.mp3' },
+    zh: { word: '書', sub: 'ㄕㄨ', symbol: 'ㄕ', audioWord: '/assets/audio/zh/book.mp3', audioSymbol: '/assets/audio/zh/char_sh.mp3' }
   }
 ];
 
