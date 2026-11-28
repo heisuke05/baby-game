@@ -1223,27 +1223,37 @@ function renderGarden() {
   });
 }
 
-// --- Mode 5: Official Trilingual Kids Songs (YouTube Official Channels) ---
+// --- Mode 5: Official Trilingual Kids Songs (21 Official YouTube Videos) ---
+let songLangFilter = 'all';
+
 function renderSongs() {
-  const song = SONGS[state.songIndex] || SONGS[0];
+  const filtered = songLangFilter === 'all' ? SONGS : SONGS.filter((s) => s.lang === songLangFilter);
+  const song = filtered[state.songIndex] || filtered[0] || SONGS[0];
 
   mainStage.innerHTML = `
     <div class="speed-pills" style="justify-content:center;flex-wrap:wrap;">
-      ${SONGS.map((s, idx) => `
-        <button class="speed-btn ${idx === state.songIndex ? 'is-active' : ''}" data-sidx="${idx}" type="button">${s.emoji} ${s.title[state.uiLang] || s.title.en}</button>
+      <button class="speed-btn ${songLangFilter === 'all' ? 'is-active' : ''}" data-slang="all" type="button">🌈 ${t('catAll')} (${SONGS.length})</button>
+      <button class="speed-btn ${songLangFilter === 'en' ? 'is-active' : ''}" data-slang="en" type="button">🐻 English (7)</button>
+      <button class="speed-btn ${songLangFilter === 'ja' ? 'is-active' : ''}" data-slang="ja" type="button">🐰 日本語 (7)</button>
+      <button class="speed-btn ${songLangFilter === 'zh' ? 'is-active' : ''}" data-slang="zh" type="button">🐼 中文 (7)</button>
+    </div>
+
+    <div class="speed-pills" style="justify-content:center;flex-wrap:wrap;">
+      ${filtered.map((s, idx) => `
+        <button class="speed-btn ${s.id === song.id ? 'is-active' : ''}" data-sidx="${idx}" type="button">${s.emoji} ${s.title}</button>
       `).join('')}
     </div>
 
     <section class="song-stage">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <h2 style="font-size:20px;">${song.emoji} ${song.title[state.uiLang] || song.title.en}</h2>
+        <h2 style="font-size:20px;">${song.emoji} ${song.title}</h2>
         <span class="rarity-badge">${song.channel} (Official)</span>
       </div>
 
       <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0F172A;">
         <iframe
           src="https://www.youtube-nocookie.com/embed/${song.youtubeId}?rel=0&playsinline=1"
-          title="${song.title.en}"
+          title="${song.title}"
           style="position:absolute;inset:0;width:100%;height:100%;border:0;"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
@@ -1252,11 +1262,20 @@ function renderSongs() {
 
       <div style="text-align:center;">
         <a href="https://www.youtube.com/watch?v=${song.youtubeId}" target="_blank" rel="noopener noreferrer" class="pill-btn" style="text-decoration:none;">
-          ▶️ YouTubeで直接ひらく
+          ▶️ YouTube
         </a>
       </div>
     </section>
   `;
+
+  mainStage.querySelectorAll('[data-slang]').forEach((b) => {
+    b.addEventListener('click', () => {
+      playFx('pop');
+      songLangFilter = b.dataset.slang;
+      state.songIndex = 0;
+      renderSongs();
+    });
+  });
 
   mainStage.querySelectorAll('[data-sidx]').forEach((b) => {
     b.addEventListener('click', () => {
