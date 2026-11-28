@@ -1,10 +1,12 @@
-const CACHE_NAME = 'meia-trilingual-v9';
+const CACHE_NAME = 'meia-trilingual-v10';
 
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/styles.css',
   '/app.js',
+  '/world3d.js',
+  '/vendor/three.module.min.js',
   '/data/curriculum.js',
   '/data/encyclopedia.js',
   '/data/i18n.js',

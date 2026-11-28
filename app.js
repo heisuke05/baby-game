@@ -2,9 +2,18 @@ import { CONCEPTS, PRE_SHAPES, EN_CHARS, JA_CHARS, ZH_CHARS } from '/data/curric
 import { ENCYCLOPEDIA } from '/data/encyclopedia.js';
 import { UI_TEXT } from '/data/i18n.js';
 import { SONGS } from '/data/songs.js';
+import { mountLivingWorld3D } from '/world3d.js';
+
+let activeWorld3D = null;
+function unmountWorld3D() {
+  if (activeWorld3D) {
+    activeWorld3D.destroy();
+    activeWorld3D = null;
+  }
+}
 
 // --- State Management ---
-const STORAGE_KEY = 'meia_trilingual_v4';
+const STORAGE_KEY = 'meia_trilingual_v5';
 const defaultState = {
   uiLang: 'ja', // 'ja' | 'en' | 'zh'
   lang: 'mix', // 'en' | 'ja' | 'zh' | 'mix'
@@ -16,7 +25,7 @@ const defaultState = {
   songIndex: 0,
   eggCount: 0,
   totalWins: 0,
-  unlockedIds: ['red_bird', 'bear', 'panda', 'clownfish'],
+  unlockedIds: ['red_bird', 'bear', 'panda', 'rabbit', 'clownfish', 'dolphin', 'turtle'],
   doneChars: [],
   counts: { en: 0, ja: 0, zh: 0 },
   settings: {
@@ -289,14 +298,34 @@ function recordWin(langKey, isHardWin = false) {
   renderTopBar();
 }
 
+async function playEntry3Lang(entry) {
+  stopAudio();
+  const mySession = speechSessionId;
+  const order = state.lang === 'mix'
+    ? (state.settings.auto3Lang ? ['en', 'ja', 'zh'] : ['en'])
+    : [state.lang];
+  const pauseMs = state.settings.speechRate <= 0.8 ? 650 : state.settings.speechRate >= 1.1 ? 320 : 480;
+
+  for (const lg of order) {
+    if (mySession !== speechSessionId) return;
+    const word = lg === 'en' ? entry.en : lg === 'ja' ? entry.ja : entry.zh;
+    await playAudioFile(`/assets/audio/encyclopedia/${lg}/${entry.id}.mp3`, null, word, lg);
+    if (mySession !== speechSessionId) return;
+    await new Promise((r) => { audioQueueTimer = setTimeout(r, pauseMs); });
+  }
+}
+
 function bindEntrySpeakers(container, entry) {
   container.querySelectorAll('[data-speak-lang]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const lg = btn.dataset.speakLang;
+      if (lg === 'all3') {
+        playEntry3Lang(entry);
+        return;
+      }
       const word = lg === 'en' ? entry.en : lg === 'ja' ? entry.ja : entry.zh;
-      const audioPath = `/assets/audio/${lg}/${entry.id}.mp3`;
       stopAudio();
-      playAudioFile(audioPath, null, word, lg);
+      playAudioFile(`/assets/audio/encyclopedia/${lg}/${entry.id}.mp3`, null, word, lg);
     });
   });
 }
@@ -333,9 +362,11 @@ function hatchEgg(isHardWin) {
     <button type="button" class="word-pill en" data-speak-lang="en">🔊 🐻 ${prize.en}</button>
     <button type="button" class="word-pill ja" data-speak-lang="ja">🔊 🐰 ${prize.ja}</button>
     <button type="button" class="word-pill zh" data-speak-lang="zh">🔊 🐼 ${prize.zh} (${prize.zhuyin})</button>
+    <button type="button" class="pill-btn" data-speak-lang="all3" style="margin-top:4px;">${t('listenAll3')}</button>
   `;
   bindEntrySpeakers(words, prize);
   dlg.showModal();
+  playEntry3Lang(prize);
 }
 
 function openAnimalDetail(entry) {
@@ -354,10 +385,12 @@ function openAnimalDetail(entry) {
     <button type="button" class="word-pill en" data-speak-lang="en">🔊 🐻 ${entry.en}</button>
     <button type="button" class="word-pill ja" data-speak-lang="ja">🔊 🐰 ${entry.ja}</button>
     <button type="button" class="word-pill zh" data-speak-lang="zh">🔊 🐼 ${entry.zh} (${entry.zhuyin})</button>
+    <button type="button" class="pill-btn" data-speak-lang="all3" style="margin-top:4px;">${t('listenAll3')}</button>
   `;
   bindEntrySpeakers(wordsEl, entry);
   document.getElementById('animal-fact').textContent = entry.factJa;
   dlg.showModal();
+  playEntry3Lang(entry);
 }
 
 // --- Top Bar & Navigation ---
@@ -513,6 +546,7 @@ document.getElementById('btn-reset-progress').addEventListener('click', () => {
 // --- Views ---
 function renderView() {
   stopAudio();
+  unmountWorld3D();
   if (state.mode === 'home') renderHome();
   else if (state.mode === 'trace') renderTrace();
   else if (state.mode === 'match') renderMatch();
@@ -1172,34 +1206,66 @@ function renderGarden() {
       });
     });
   } else {
+    unmountWorld3D();
     const list = tab === 'ocean' ? unlockedOcean : unlockedForest;
-    const biomeClass = tab === 'ocean' ? 'biome-ocean' : 'biome-forest';
+    const hintText = state.uiLang === 'en'
+      ? '👆 Drag to spin 3D world · Tap any animal!'
+      : state.uiLang === 'zh'
+      ? '👆 拖曳旋轉 3D 世界 · 點擊動物聽聲音！'
+      : '👆 指でぐるぐる回せるよ！どうぶつをタップしてね！';
 
     mainStage.innerHTML = `
       ${tabBar}
-      <section class="garden-stage ${biomeClass}">
-        <div class="garden-banner">${tab === 'ocean' ? t('gardenOcean') : t('gardenForest')} (${list.length} / 100)</div>
-        <div class="garden-stickers">
-          ${list.map((c) => `
-            <button class="garden-sticker-btn" data-gid="${c.id}" type="button">
-              <img src="${getCreatureImage(c)}" alt="${c.en}" />
-              <span style="font-size:14px;font-weight:800;">${c.ja} · ${c.en}</span>
-              <span class="rarity-badge ${c.rarity === 3 ? 'r3' : ''}">${c.secret ? '✨SECRET' : `★${c.rarity}`}</span>
-            </button>
-          `).join('')}
+      <section class="world3d-wrapper">
+        <div class="world3d-hud-top">
+          <div class="world3d-hud-pill">${tab === 'ocean' ? t('gardenOcean') : t('gardenForest')} 3D (${list.length}/100)</div>
+          <div class="world3d-hud-pill">${hintText}</div>
         </div>
-        <div style="text-align:center;">
-          <button id="btn-garden-play" class="big-cta-btn" type="button">${t('gardenAddEgg')}</button>
+        <div id="world3d-host" class="world3d-canvas-host"></div>
+        <div class="world3d-hud-bottom">
+          <div style="display:flex;gap:8px;">
+            <button id="btn-3d-zoom-in" class="icon-pill" type="button" aria-label="Zoom In" style="width:46px;height:46px;font-size:20px;">➕</button>
+            <button id="btn-3d-zoom-out" class="icon-pill" type="button" aria-label="Zoom Out" style="width:46px;height:46px;font-size:20px;">➖</button>
+          </div>
+          <button id="btn-garden-play" class="big-cta-btn" type="button" style="padding:10px 22px;font-size:16px;">${t('gardenAddEgg')}</button>
         </div>
       </section>
+
+      <div class="speed-pills" style="justify-content:center;flex-wrap:wrap;">
+        ${list.map((c) => `
+          <button class="pill-btn" data-gid="${c.id}" type="button" style="padding:8px 14px;font-size:15px;">
+            <img src="${getCreatureImage(c)}" alt="${c.en}" style="width:32px;height:32px;border-radius:10px;object-fit:cover;" />
+            <span>${c.ja}</span>
+          </button>
+        `).join('')}
+      </div>
     `;
+
+    const host = document.getElementById('world3d-host');
+    try {
+      activeWorld3D = mountLivingWorld3D(host, {
+        biome: tab === 'ocean' ? 'ocean' : 'forest',
+        creatures: list,
+        getImage: getCreatureImage,
+        onSelectCreature: (entry) => openAnimalDetail(entry)
+      });
+    } catch (err) {
+      console.error('3D fallback:', err);
+      host.innerHTML = `<div style="padding:24px;text-align:center;font-weight:800;">3D表示を初期化できませんでした</div>`;
+    }
+
+    document.getElementById('btn-3d-zoom-in').addEventListener('click', () => {
+      playFx('pop');
+      if (activeWorld3D) activeWorld3D.zoom(-2.5);
+    });
+    document.getElementById('btn-3d-zoom-out').addEventListener('click', () => {
+      playFx('pop');
+      if (activeWorld3D) activeWorld3D.zoom(2.5);
+    });
 
     mainStage.querySelectorAll('[data-gid]').forEach((btn) => {
       const entry = ENCYCLOPEDIA.find((c) => c.id === btn.dataset.gid);
       btn.addEventListener('click', () => {
-        btn.classList.remove('bounce');
-        void btn.offsetWidth;
-        btn.classList.add('bounce');
         if (entry) openAnimalDetail(entry);
       });
     });
@@ -1216,6 +1282,7 @@ function renderGarden() {
   mainStage.querySelectorAll('[data-gtab]').forEach((b) => {
     b.addEventListener('click', () => {
       playFx('pop');
+      unmountWorld3D();
       state.gardenTab = b.dataset.gtab;
       saveState();
       renderGarden();
