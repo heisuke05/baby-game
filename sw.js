@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meia-trilingual-v7';
+const CACHE_NAME = 'meia-trilingual-v8';
 
 const CORE_ASSETS = [
   '/',

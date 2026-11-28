@@ -1223,11 +1223,9 @@ function renderGarden() {
   });
 }
 
-// --- Mode 5: Animated Trilingual Kids Songs & Musical Stories ---
+// --- Mode 5: Official Trilingual Kids Songs (YouTube Official Channels) ---
 function renderSongs() {
   const song = SONGS[state.songIndex] || SONGS[0];
-  const activeL = state.lang === 'mix' ? state.uiLang : state.lang;
-  const lyrics = song.lyrics[activeL] || song.lyrics.en;
 
   mainStage.innerHTML = `
     <div class="speed-pills" style="justify-content:center;flex-wrap:wrap;">
@@ -1237,23 +1235,25 @@ function renderSongs() {
     </div>
 
     <section class="song-stage">
-      <div id="song-anim" class="song-anim-box scene-${song.scene}">
-        <span class="floating-note" style="left:16%;">🎵</span>
-        <span class="floating-note" style="left:78%;animation-delay:0.8s;">🎶</span>
-        <span class="floating-note" style="left:45%;animation-delay:1.4s;">✨</span>
-        <div id="song-hero" class="song-hero-emoji">${song.emoji}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <h2 style="font-size:20px;">${song.emoji} ${song.title[state.uiLang] || song.title.en}</h2>
+        <span class="rarity-badge">${song.channel} (Official)</span>
       </div>
 
-      <h2 style="text-align:center;font-size:22px;">${song.title[activeL] || song.title.en}</h2>
-
-      <div style="background:var(--bg);padding:16px;border-radius:20px;text-align:center;display:flex;flex-direction:column;gap:8px;">
-        ${lyrics.map((line) => `<p style="margin:0;font-size:17px;font-weight:800;">${line}</p>`).join('')}
+      <div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0F172A;">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${song.youtubeId}?rel=0&playsinline=1"
+          title="${song.title.en}"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
       </div>
 
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <button id="btn-song-play" class="big-cta-btn" type="button">${t('songPlay')}</button>
-        <button id="btn-song-read" class="pill-btn" type="button">${t('songRead')}</button>
-        <button id="btn-song-stop" class="pill-btn" type="button">${t('songStop')}</button>
+      <div style="text-align:center;">
+        <a href="https://www.youtube.com/watch?v=${song.youtubeId}" target="_blank" rel="noopener noreferrer" class="pill-btn" style="text-decoration:none;">
+          ▶️ YouTubeで直接ひらく
+        </a>
       </div>
     </section>
   `;
@@ -1265,35 +1265,6 @@ function renderSongs() {
       state.songIndex = Number(b.dataset.sidx);
       renderSongs();
     });
-  });
-
-  const animBox = document.getElementById('song-anim');
-  const hero = document.getElementById('song-hero');
-
-  document.getElementById('btn-song-play').addEventListener('click', () => {
-    stopAudio();
-    getAudioCtx();
-    animBox.classList.add('is-playing');
-    hero.classList.add('is-playing');
-    let step = 0;
-    const playStep = () => {
-      const freq = song.melody[step % song.melody.length];
-      if (freq) playTone(freq, song.tempoMs / 1000 * 0.9, 'triangle', 0.16);
-      step += 1;
-    };
-    playStep();
-    songTimer = setInterval(playStep, song.tempoMs);
-  });
-
-  document.getElementById('btn-song-read').addEventListener('click', () => {
-    stopAudio();
-    speakNativeFallback(lyrics.join(' '), activeL);
-  });
-
-  document.getElementById('btn-song-stop').addEventListener('click', () => {
-    stopAudio();
-    animBox.classList.remove('is-playing');
-    hero.classList.remove('is-playing');
   });
 }
 
